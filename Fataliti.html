@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Моя мечта 🌠</title>
+
+  <!-- Подключаем красивый шрифт -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #000 url('https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      line-height: 1.7;
+      text-align: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 20px;
+    }
+
+    /* Эффект звёзд */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px);
+      background-size: 50px 50px, 30px 30px;
+      background-position: 0 0, 20px 20px;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.6;
+      animation: stars 100s linear infinite;
+    }
+
+    @keyframes stars {
+      0% { background-position: 0 0, 20px 20px; }
+      100% { background-position: 50px 100px, 70px 120px; }
+    }
+
+    .container {
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 30px 20px;
+      border-radius: 20px;
+      background: rgba(10, 15, 30, 0.7);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(100, 200, 255, 0.3);
+      transform: translateY(0);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      color: #00ffff;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+      margin: 15px 0;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin: 12px 0;
+      color: #ddd;
+    }
+
+    .price {
+      font-size: 2.4rem;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+      margin: 20px 0;
+    }
+
+    .highlight {
+      color: #00ffff;
+      font-weight: bold;
+    }
+
+    .image {
+      margin: 25px 0;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+      border: 2px solid #00ffff;
+    }
+
+    .image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .image:hover img {
+      transform: scale(1.05);
+    }
+
+    .reasons {
+      text-align: left;
+      background: rgba(0, 50, 100, 0.3);
+      padding: 15px;
+      border-radius: 15px;
+      margin: 25px 0;
+      font-size: 0.95rem;
+      color: #bbf;
+    }
+
+    .reasons li {
+      margin: 8px 0;
+      list-style: none;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .reasons li::before {
+      content: "🚀";
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      background: linear-gradient(to right, #0066ff, #00ccff);
+      color: white;
+      border: none;
+      border-radius: 15px;
+      margin: 30px 0;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(0, 200, 255, 0.5);
+      transition: all 0.3s ease;
+      text-shadow: 0 0 5px rgba(255,255,255,0.5);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 7px 25px rgba(0, 200, 255, 0.7);
+      background: linear-gradient(to right, #0088ff, #00eeff);
+    }
+
+    .emoji {
+      font-size: 2rem;
+      margin: 10px 0;
+    }
+
+    footer {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 30px;
+    }
+
+    .planet {
+      position: fixed;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #e74c3c;
+      filter: blur(2px);
+      z-index: -1;
+      opacity: 0.3;
+    }
+
+    .planet1 { top: 10%; right: 10%; animation: orbit1 30s linear infinite; }
+    .planet2 { bottom: 15%; left: 10%; animation: orbit2 40s linear infinite reverse; }
+
+    @keyframes orbit1 {
+      0% { transform: rotate(0deg) translateX(80px) rotate(0deg); }
+      100% { transform: rotate(360deg) translateX(80px) rotate(-360deg); }
+    }
+
+    @keyframes orbit2 {
+      0% { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+      100% { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Планеты в фоне -->
+  <div class="planet planet1"></div>
+  <div class="planet planet2" style="background: #9b59b6;"></div>
+
+  <div class="container">
+    <div class="emoji">🌌</div>
+    <h1>Моя мечта в космосе</h1>
+    <p>Привет, мама или папа ❤️</p>
+    <p>Я тут не просто так пишу…</p>
+    <p>Я <strong>очень хорошо себя веду</strong>, учусь, помогаю по дому…</p>
+    <p>И вот уже <span class="highlight">долго мечтаю</span> об одной вещи 🎁</p>
+
+    <!-- Замени ссылку на фото своей вещи -->
+    <div class="image">
+      <img src="https://cdn.discordapp.com/attachments/1370016841157836850/1410149049247465493/image.png?ex=68aff724&is=68aea5a4&hm=0c9d0ad44af9195ab7e15d0e420caeb3a2972e2d576bd909de79d8ca93b1727e&" alt="Моя вещь">
+    </div>
+
+    <p class="price">Всего <strong>1799 ₽</strong></p>
+
+    <p>Это даже дешевле, чем:</p>
+    <ul class="reasons">
+      <li>Одна поездка в ТЦ на целый день</li>
+      <li>Несколько пицц для всей семьи</li>
+      <li>Или один новый свитер</li>
+    </ul>
+
+    <p>А мне — это принесёт <strong>огромную радость</strong> и будет полезно!</p>
+
+    <button class="btn" onclick="showSuccess()">
+      🌠 Отправить мечту в космос
+    </button>
+
+    <p>Спасибо, что ты у меня есть 💖</p>
+    <p>Я тебя очень люблю! 🫶</p>
+    <div class="emoji">😊 🚀 ❤️ 🌠</div>
+  </div>
+
+  <footer>
+    Создано с любовью и звёздной надеждой
+  </footer>
+
+  <script>
+    function showSuccess() {
+      alert("✨ Спасибо! Твоя поддержка — как звезда в моём небе! Я постараюсь быть ещё лучше!");
+    }
+  </script>
+
+</body>
+</html>
